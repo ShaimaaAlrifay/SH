@@ -17,6 +17,10 @@
   --accent-4:var(--faint);
   --vig:rgba(0,0,0,.66);
   --pad:8vw;
+  /* one shared hero edge margin: hero copy, signature, section index */
+  --edge-x:6vw;--edge-y:6vh;
+  /* space reserved under the fixed header — stage and outro start below it */
+  --hh:calc(var(--edge-y) + 2.6rem);
   --band:30vh;
   /* --sketch / --notes: set at runtime in main.jsx via assetUrl() —
      plain CSS can't read Vite's base path (vite.config.js base),
@@ -54,7 +58,7 @@ body.is-loading{overflow:hidden;height:100vh}
 img{display:block;max-width:none}
 
 /* ================= the stage ================= */
-.stage{position:fixed;inset:0;overflow:hidden;z-index:1}
+.stage{position:fixed;inset:var(--hh) 0 0;overflow:hidden;z-index:1}
 .cam{position:absolute;inset:0;will-change:transform}
 
 .dev{position:absolute;left:50%;top:50%;opacity:0;will-change:transform,opacity,filter}
@@ -304,12 +308,14 @@ img{display:block;max-width:none}
    of inverting, which made this text disappear entirely in that browser */
 .sig{position:fixed;right:2.4vw;top:2.4vh;z-index:7;opacity:0;
   text-shadow:0 1px 14px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.5);
-  display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;text-align:right}
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.sig-side{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;
+  gap:.3rem 1.6rem;text-align:right}
 .sig-n{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 100;font-weight:500;
   font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#F5F5F2;white-space:nowrap}
 .sig-r{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.14em;
   text-transform:uppercase;color:#F5F5F2;opacity:.62;white-space:nowrap;font-weight:500}
-.sig-cv{margin-top:.5rem;font-family:"JetBrains Mono",monospace;font-size:.58rem;
+.sig-cv{font-family:"JetBrains Mono",monospace;font-size:.58rem;
   letter-spacing:.14em;text-transform:uppercase;color:#F5F5F2;opacity:.7;text-decoration:none;
   font-weight:500;border-bottom:1px solid rgba(245,245,242,.3);padding-bottom:1px;
   transition:opacity .4s ease,border-color .4s ease}
@@ -323,14 +329,14 @@ img{display:block;max-width:none}
 .mark i{font-style:normal;opacity:.5}
 .mark s{text-decoration:none;opacity:.5}
 
-.vig{position:absolute;inset:0;pointer-events:none;z-index:4;
+.vig{position:fixed;inset:0;pointer-events:none;z-index:4; /* fixed: spans the full viewport, not the stage that sits below the header */
   background:radial-gradient(125% 82% at 50% 46%,transparent 48%,var(--vig) 100%)}
 
 main{position:relative;z-index:2;pointer-events:none}
 .beat{width:100%}
 
 /* ================= the ending ================= */
-.outro{position:fixed;left:0;top:0;height:100%;display:grid;align-content:center;
+.outro{position:fixed;left:0;top:var(--hh);height:calc(100% - var(--hh));display:grid;align-content:center;
   padding-inline:var(--pad);text-align:left;opacity:0;pointer-events:none;z-index:6}
 .outro.live{pointer-events:auto}
 .outro h1{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104;font-weight:600;
@@ -382,7 +388,7 @@ main{position:relative;z-index:2;pointer-events:none}
 @media (max-width:900px){.progress-border{--pb-w:1px}}
 
 /* ================= persistent signature ================= */
-.sigwrap{position:fixed;right:2.4vw;top:2.4vh;z-index:20}
+.sigwrap{position:fixed;left:var(--edge-x);right:var(--edge-x);top:var(--edge-y);z-index:20}
 .sig{position:static;right:auto;top:auto;z-index:auto}
 
 /* ================= iterate loop indicator ================= */
@@ -441,7 +447,8 @@ main{position:relative;z-index:2;pointer-events:none}
   .foot{min-height:56vh;padding-bottom:6vh}
 }
 @media (max-width:600px){
-  .sig{right:5vw;gap:.22rem}
+  .sig-side{flex-direction:column;align-items:flex-end;gap:.22rem}
+  :root{--hh:calc(var(--edge-y) + 3.4rem)}
   .sig-n{font-size:.7rem} .sig-r{font-size:.52rem} .sig-cv{font-size:.52rem}
 }
 /* landscape phones: height is scarce, so the column composition returns */

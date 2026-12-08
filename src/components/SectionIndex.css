@@ -1,4 +1,4 @@
-.section-index{position:fixed;right:2vw;top:50%;transform:translateY(-50%);
+.section-index{position:fixed;right:var(--edge-x);top:50%;transform:translateY(-50%);
   z-index:22;pointer-events:none}
 .section-index .line-sidebar{pointer-events:auto}
 .section-index .line-sidebar__label{font-family:"JetBrains Mono",monospace;
