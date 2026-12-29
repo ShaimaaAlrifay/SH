@@ -42,14 +42,14 @@
     a{color:inherit;text-decoration:none}
     :focus-visible{outline:2px solid var(--crimson-2);outline-offset:3px}
 
-    .tools{position:fixed;top:14px;inset-inline-end:14px;display:flex;gap:8px;z-index:5}
+    .tools{position:absolute;top:14px;inset-inline-end:14px;display:flex;gap:8px;z-index:5}
     .tools button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);
       color:var(--ink);font:600 15px "IBM Plex Sans Arabic","Inter Tight",sans-serif;cursor:pointer;display:grid;place-items:center}
     .tools svg{width:17px;height:17px}
 
     /* the card hangs from the portfolio's red thread */
     .wrap{width:100%;max-width:410px;display:flex;flex-direction:column;align-items:center}
-    .thread{width:1.5px;height:clamp(40px,9vh,84px);background:linear-gradient(var(--crimson) 0%,var(--crimson-2));
+    .thread{width:1.5px;height:clamp(64px,9vh,84px);background:linear-gradient(var(--crimson) 0%,var(--crimson-2));
       transform-origin:top;animation:drop .9s cubic-bezier(.2,.8,.2,1) both}
     .card{position:relative;width:100%;background:var(--card);border:1px solid var(--line);border-radius:26px;
       padding:34px 20px 16px;box-shadow:var(--shadow);transform-origin:50% -60px;
@@ -127,7 +127,7 @@
       <header class="head">
         <img class="mono" src="../favicon.svg" alt="" width="68" height="68" />
         <h1 data-ar="شيماء الرفاعي">Shaimaa Alrifay</h1>
-        <p class="role" data-ar="مهندسة برمجيات · بعقلية منتج">Software Engineer · Product-minded</p>
+        <p class="role" data-ar="مهندسة برمجيات · بعقلية منتج">Software Engineer · <span style="white-space:nowrap">Product-minded</span></p>
         <p class="hi" data-ar-html="أهلاً بك — <em>سعيدة بمرورك.</em>">Hello there — <em>good to see you here.</em></p>
       </header>
 
