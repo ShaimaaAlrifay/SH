@@ -8,3 +8,8 @@
 /
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff
+
+# vCard: phones open it as "add contact" instead of a text file
+/links/contact.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="Shaimaa-Alrifay.vcf"
